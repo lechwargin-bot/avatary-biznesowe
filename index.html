@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatary Biznesowe - AI Avatary dla Twojego Biznesu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1a1a1a;
+            --accent-primary: #ff4400;
+            --accent-secondary: #ff6b35;
+            --accent-glow: rgba(255, 68, 0, 0.3);
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tło z siatką */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 68, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 68, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 68, 0, 0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Sekcja Hero z naprawionym kadrowaniem */
+        .hero-video-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video-section video {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%);
+            object-fit: cover;
+            object-position: center 15%; /* Zapobiega ucinaniu twarzy */
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 0 30px rgba(255, 68, 0, 0.5);
+        }
+
+        .highlight { color: var(--accent-primary); }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transition: 0.3s;
+        }
+
+        /* Kontrolki Video */
+        .video-controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1001;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .video-control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 68, 0, 0.2);
+            border: 2px solid var(--accent-primary);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .video-control-btn:hover { background: var(--accent-primary); }
+
+        /* Sekcja Avatarów - 6 Kart */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        .avatars-section { padding: 8rem 0; position: relative; z-index: 2; }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 3rem; color: var(--accent-primary); }
+        
+        .avatars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .avatar-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .avatar-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .avatar-video { width: 100%; aspect-ratio: 9/16; }
+        .avatar-video iframe { width: 100%; height: 100%; border: none; }
+        .avatar-info { padding: 1.5rem; }
+
+        /* Formularz */
+        .contact-section { padding: 5rem 0; z-index: 2; position: relative; }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-tertiary);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-secondary); }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-color); color: white; border-radius: 8px;
+        }
+        .submit-btn {
+            width: 100%; padding: 1rem; background: var(--accent-primary); border: none; color: white; font-family: 'Orbitron'; font-weight: 700; cursor: pointer; border-radius: 8px;
+        }
+
+        footer { text-align: center; padding: 3rem; border-top: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <header>
+        <div class="logo">Avatary Biznesowe</div>
+    </header>
+
+    <section class="hero-video-section">
+        <video id="heroVideo" autoplay muted loop playsinline>
+            <source src="AvataryBiznesowe_pl_-_Wersja_Biznesowa.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Przyszłość<br>Komunikacji<br><span class="highlight">AI Avatary</span></h1>
+            <p>Rewolucyjne avatary AI dla nowoczesnego biznesu.<br>Twórz, personalizuj i komunikuj się w zupełnie nowy sposób.</p><br>
+            <a href="#avatary" class="cta-button">Zobacz Avatary</a>
+        </div>
+        
+        <div class="video-controls">
+            <button class="video-control-btn" id="muteBtn" title="Dźwięk">🔇</button>
+            <button class="video-control-btn" id="playBtn" title="Pauza/Start">⏸️</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="avatary" class="avatars-section">
+            <h2 class="section-title">Nasze Avatary AI</h2>
+            <div class="avatars-grid">
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/92Ll2CbZa_U"></iframe></div>
+                    <div class="avatar-info"><h3>Business Pro</h3><p>Idealny do komunikacji korporacyjnej.</p></div>
+                </div>
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/huOGUF1bUew"></iframe></div>
+                    <div class="avatar-info"><h3>Marketing Lead</h3><p>Twój głos w kampaniach reklamowych.</p></div>
+                </div>
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/KfQoZqwa3mM"></iframe></div>
+                    <div class="avatar-info"><h3>Content Creator</h3><p>Zoptymalizowany pod media społecznościowe.</p></div>
+                </div>
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/cZ2Q-ufGbJ4"></iframe></div>
+                    <div class="avatar-info"><h3>Academy Expert</h3><p>Prezenter kursów i szkoleń online.</p></div>
+                </div>
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/PWy6Amd7Syo"></iframe></div>
+                    <div class="avatar-info"><h3>Customer Support</h3><p>Wirtualny asystent Twoich klientów.</p></div>
+                </div>
+                <div class="avatar-card">
+                    <div class="avatar-video"><iframe src="https://www.youtube.com/embed/o281u72ynQg"></iframe></div>
+                    <div class="avatar-info"><h3>Avatar Custom</h3><p>Spersonalizowany avatar dopasowany do Twojej marki.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontakt" class="contact-section">
+            <form class="contact-form" id="contactForm">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Skontaktuj się z nami</h2>
+                <div class="form-group">
+                    <label>Imię i nazwisko</label>
+                    <input type="text" required placeholder="Jan Kowalski">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="kontakt@twojafirma.pl">
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" placeholder="+48 123 456 789">
+                </div>
+                <div class="form-group">
+                    <label>Wiadomość</label>
+                    <textarea required rows="4" placeholder="Jak możemy Ci pomóc?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">WYŚLIJ WIADOMOŚĆ</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 avatarybiznesowe.pl | Powered by Advanced AI Technology</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('heroVideo');
+            const mBtn = document.getElementById('muteBtn');
+            const pBtn = document.getElementById('playBtn');
+
+            // Logika dźwięku
+            if(mBtn && video) {
+                mBtn.addEventListener('click', function() {
+                    video.muted = !video.muted;
+                    mBtn.textContent = video.muted ? '🔇' : '🔊';
+                });
+            }
+
+            // Logika odtwarzania
+            if(pBtn && video) {
+                pBtn.addEventListener('click', function() {
+                    if (video.paused) {
+                        video.play();
+                        pBtn.textContent = '⏸️';
+                    } else {
+                        video.pause();
+                        pBtn.textContent = '▶️';
+                    }
+                });
+            }
+
+            // Obsługa formularza
+            const form = document.getElementById('contactForm');
+            if(form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Dziękujemy! Twoje zapytanie zostało zarejestrowane w systemie AI.');
+                    form.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
