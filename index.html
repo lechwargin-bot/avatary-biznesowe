@@ -41,7 +41,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(255, 68, 0, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 68, 0, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
@@ -179,7 +179,7 @@
         .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
         .avatars-section { padding: 8rem 0; position: relative; z-index: 2; }
         .section-title { font-family: 'Orbitron', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 3rem; color: var(--accent-primary); }
-        
+
         .avatars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -203,6 +203,66 @@
         .avatar-video { width: 100%; aspect-ratio: 9/16; }
         .avatar-video iframe { width: 100%; height: 100%; border: none; }
         .avatar-info { padding: 1.5rem; }
+
+        /* Jak to działa? */
+        .how-it-works-section { padding: 5rem 0; position: relative; z-index: 2; }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .step-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px var(--accent-glow);
+        }
+        .step-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(255, 68, 0, 0.1);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+            transition: 0.4s;
+        }
+        .step-card:hover .step-number {
+            color: rgba(255, 68, 0, 0.3);
+            transform: scale(1.1);
+        }
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+        .step-desc {
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+        .step-icon {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
 
         /* Formularz */
         .contact-section { padding: 5rem 0; z-index: 2; position: relative; }
@@ -266,7 +326,7 @@
             <p>Rewolucyjne avatary AI dla nowoczesnego biznesu.<br>Twórz, personalizuj i komunikuj się w zupełnie nowy sposób.</p><br>
             <a href="#avatary" class="cta-button">Zobacz Avatary</a>
         </div>
-        
+
         <div class="video-controls">
             <button class="video-control-btn" id="muteBtn" title="Dźwięk">🔇</button>
             <button class="video-control-btn" id="playBtn" title="Pauza/Start">⏸️</button>
@@ -300,6 +360,30 @@
                 <div class="avatar-card">
                     <div class="avatar-video"><iframe src="https://www.youtube.com/embed/o281u72ynQg"></iframe></div>
                     <div class="avatar-info"><h3>Avatar Custom</h3><p>Spersonalizowany avatar dopasowany do Twojej marki.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jak-to-dziala" class="how-it-works-section">
+            <h2 class="section-title">Jak to działa?</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👤</div>
+                    <h3 class="step-title">Wybierz postać</h3>
+                    <p class="step-desc">Zdecyduj, który z naszych profesjonalnych avatarów najlepiej pasuje do Twojej marki i przekazu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">📝</div>
+                    <h3 class="step-title">Wpisz tekst</h3>
+                    <p class="step-desc">Wprowadź skrypt, który ma zostać wypowiedziany przez avatara, lub poproś AI o pomoc w jego napisaniu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">✨</div>
+                    <h3 class="step-title">Generuj wideo</h3>
+                    <p class="step-desc">Nasz zaawansowany system wygeneruje dla Ciebie gotowe wideo wysokiej jakości w mgnieniu oka.</p>
                 </div>
             </div>
         </section>
@@ -398,4 +482,3 @@
 </body>
 
 </html>
-
