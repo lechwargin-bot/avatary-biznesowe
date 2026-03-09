@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatary Biznesowe - Darmowy Avatar dla 10 osób!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1a1a1a;
+            --accent-primary: #ff4400;
+            --accent-secondary: #ff6b35;
+            --accent-glow: rgba(255, 68, 0, 0.3);
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tło z siatką */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 68, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 68, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 68, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 5rem;
+            z-index: 2;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(255, 68, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        .hero-content .highlight {
+            color: var(--accent-primary);
+        }
+
+        .hero-content .counter {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50px;
+            background: rgba(255, 68, 0, 0.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transition: 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+
+        /* Sekcja Opisu */
+        .steps-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .step-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            opacity: 0.5;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Sekcja Formularza */
+        .form-section {
+            padding: 5rem 0;
+        }
+
+        .promo-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-tertiary);
+            padding: 3.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--accent-primary);
+            box-shadow: 0 0 30px rgba(255, 68, 0, 0.1);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: white;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        #form-status {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 1.5rem;
+        }
+        .status-success { color: #4CAF50; }
+        .status-error { color: #f44336; }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-ai {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            font-style: italic;
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .counter { font-size: 1.2rem; }
+            .promo-form { padding: 2rem; }
+            .section-title { font-size: 2rem; }
+            header { padding: 1rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <header>
+        <div class="logo">Avatary Biznesowe</div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Zdobądź Profesjonalnego Avatara Biznesowego za <span class="highlight">DARMO!</span></h1>
+            <div class="counter">Promocja limitowana: Zostało tylko 10 miejsc!</div>
+            <br>
+            <a href="#odbierz" class="cta-button">Wypełnij formularz poniżej</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="steps-section">
+            <h2 class="section-title">Jak to działa?</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Przygotuj Tekst</h3>
+                    <p>Wpisz tekst dla Twojego Avatara (max 100 znaków). Może to być Twoja oferta lub nazwa firmy.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Wyślij Zgłoszenie</h3>
+                    <p>Wypełnij dane kontaktowe w formularzu poniżej, abyśmy wiedzieli, gdzie wysłać gotowy materiał.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Odbierz Avatara</h3>
+                    <p>Odbierz gotową próbkę wideo z Twoim Avatarem na adres e-mail w kilka minut!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="odbierz" class="form-section">
+            <form class="promo-form" id="promoForm" action="https://formspree.io/f/mlgwlorn" method="POST">
+                <h2 class="section-title" style="margin-bottom: 2rem;">Twój Tekst = Twój Darmowy Avatar</h2>
+
+                <!-- Przekierowanie po sukcesie (natywne dla Formspree jeśli brak JS, chociaż my mamy JS) -->
+                <input type="hidden" name="_next" value="index.html">
+
+                <div class="form-group">
+                    <label for="name">Imię *</label>
+                    <input type="text" id="name" name="name" required placeholder="Twoje imię">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="twoj@email.pl">
+                </div>
+                <div class="form-group">
+                    <label for="avatar_text">Tekst dla Twojego Avatara (np. Twoja oferta, nazwa firmy) *</label>
+                    <textarea id="avatar_text" name="avatar_text" required rows="4" maxlength="100" placeholder="Wpisz tekst do 100 znaków..."></textarea>
+                    <small style="color: var(--text-secondary); float: right; margin-top: 5px;">Maksymalnie 100 znaków</small>
+                </div>
+                <div style="clear: both;"></div>
+
+                <button type="submit" class="submit-btn">WYŚLIJ WIADOMOŚĆ</button>
+                <div id="form-status"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 avatarybiznesowe.pl | Powered by Advanced AI Technology</p>
+        <p class="footer-ai">To zrobiła sztuczna inteligencja :)</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('promoForm');
+            if(form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const status = document.getElementById("form-status");
+                    const data = new FormData(e.target);
+                    const btn = form.querySelector('.submit-btn');
+
+                    const originalBtnText = btn.textContent;
+                    btn.textContent = "WYSYŁANIE...";
+                    btn.disabled = true;
+
+                    try {
+                        const response = await fetch(e.target.action, {
+                            method: form.method,
+                            body: data,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (response.ok) {
+                            status.innerHTML = "Sukces! Za chwilę nastąpi przekierowanie...";
+                            status.className = "status-success";
+                            form.reset();
+                            // Przekierowanie na stronę główną po 2 sekundach
+                            setTimeout(() => {
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        } else {
+                            const jsonData = await response.json();
+                            if (jsonData.errors) {
+                                status.innerHTML = jsonData["errors"].map(error => error["message"]).join(", ");
+                            } else {
+                                status.innerHTML = "Wystąpił błąd przy wysyłaniu formularza.";
+                            }
+                            status.className = "status-error";
+                            btn.textContent = originalBtnText;
+                            btn.disabled = false;
+                        }
+                    } catch (error) {
+                        status.innerHTML = "Wystąpił problem z połączeniem. Spróbuj ponownie.";
+                        status.className = "status-error";
+                        btn.textContent = originalBtnText;
+                        btn.disabled = false;
+                    }
+                });
+            }
+
+            // Płynne przewijanie do kotwicy
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
