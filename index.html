@@ -6,7 +6,7 @@
     <title>Avatary Biznesowe - AI Avatary dla Twojego Biznesu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0a0a0a;
@@ -27,7 +27,7 @@
         }
 
         body {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Montserrat', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             overflow-x: hidden;
@@ -41,7 +41,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(255, 68, 0, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 68, 0, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
@@ -179,7 +179,7 @@
         .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
         .avatars-section { padding: 8rem 0; position: relative; z-index: 2; }
         .section-title { font-family: 'Orbitron', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 3rem; color: var(--accent-primary); }
-        
+
         .avatars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -203,6 +203,41 @@
         .avatar-video { width: 100%; aspect-ratio: 9/16; }
         .avatar-video iframe { width: 100%; height: 100%; border: none; }
         .avatar-info { padding: 1.5rem; }
+
+        /* Opinie */
+        .testimonials-section { padding: 5rem 0; z-index: 2; position: relative; }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .testimonial-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
 
         /* Formularz */
         .contact-section { padding: 5rem 0; z-index: 2; position: relative; }
@@ -228,7 +263,7 @@
             box-shadow: 0 0 15px var(--accent-glow);
         }
         .submit-btn {
-            width: 100%; padding: 1rem; background: var(--accent-primary); border: none; color: white; font-family: 'Orbitron'; font-weight: 700; cursor: pointer; border-radius: 8px;
+            width: 100%; padding: 1rem; background: var(--accent-primary); border: none; color: white; font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; border-radius: 8px;
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
@@ -266,7 +301,7 @@
             <p>Rewolucyjne avatary AI dla nowoczesnego biznesu.<br>Twórz, personalizuj i komunikuj się w zupełnie nowy sposób.</p><br>
             <a href="#avatary" class="cta-button">Zobacz Avatary</a>
         </div>
-        
+
         <div class="video-controls">
             <button class="video-control-btn" id="muteBtn" title="Dźwięk">🔇</button>
             <button class="video-control-btn" id="playBtn" title="Pauza/Start">⏸️</button>
@@ -304,6 +339,24 @@
             </div>
         </section>
 
+        <section id="opinie" class="testimonials-section">
+        <h2 class="section-title">Co mówią nasi klienci</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Avatary Biznesowe zrewolucjonizowały nasze szkolenia BHP. Zamiast nudnych slajdów, pracownicy oglądają interaktywnego eksperta. Oszczędziliśmy 80% czasu produkcji!"</p>
+                    <p class="testimonial-author">Anna Nowak, HR Manager</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Dzięki AI Avatarowi tworzę 10 Rolek na TikToka w godzinę, a nie w cały dzień. Zasięgi skoczyły, bo regularność to podstawa. Jakość technologii wymiata!"</p>
+                    <p class="testimonial-author">Piotr Kowalski, Agencja Social Media</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Personalizowane wideo-oferty wysyłane klientom robią 'efekt WOW'. Konwersja sprzedaży wzrosła o 25%. Gorąco polecam tę technologię!"</p>
+                    <p class="testimonial-author">Magdalena Wiśniewska, CEO E-sklep</p>
+                </div>
+            </div>
+        </section>
+
         <section id="kontakt" class="contact-section">
             <!-- Pamiętaj, aby podmienić URL w action na swój własny endpoint z Formspree -->
             <form class="contact-form" id="contactForm" action="https://formspree.io/f/mlgwlorn" method="POST">
@@ -328,6 +381,7 @@
 
     <footer>
         <p>&copy; 2026 avatarybiznesowe.pl | Powered by Advanced AI Technology</p>
+        <p>To zrobiła sztuczna inteligencja :)</p>
     </footer>
 
     <script>
@@ -398,4 +452,3 @@
 </body>
 
 </html>
-
