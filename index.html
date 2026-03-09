@@ -6,7 +6,7 @@
     <title>Avatary Biznesowe - AI Avatary dla Twojego Biznesu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0a0a0a;
@@ -138,7 +138,7 @@
             padding: 1.2rem 3rem;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: white;
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             text-decoration: none;
             text-transform: uppercase;
@@ -228,7 +228,7 @@
             box-shadow: 0 0 15px var(--accent-glow);
         }
         .submit-btn {
-            width: 100%; padding: 1rem; background: var(--accent-primary); border: none; color: white; font-family: 'Orbitron'; font-weight: 700; cursor: pointer; border-radius: 8px;
+            width: 100%; padding: 1rem; background: var(--accent-primary); border: none; color: white; font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; border-radius: 8px;
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
@@ -308,6 +308,10 @@
             <!-- Pamiętaj, aby podmienić URL w action na swój własny endpoint z Formspree -->
             <form class="contact-form" id="contactForm" action="https://formspree.io/f/mlgwlorn" method="POST">
                 <h2 style="text-align: center; margin-bottom: 2rem;">Skontaktuj się z nami</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <p>Email: <a href="mailto:info@avatarybiznesowe.pl" style="color: var(--accent-primary); text-decoration: none;">info@avatarybiznesowe.pl</a></p>
+                    <p>Telefon: <a href="tel:798918988" style="color: var(--accent-primary); text-decoration: none;">798 918 988</a></p>
+                </div>
                 <div class="form-group">
                     <label>Imię i nazwisko</label>
                     <input type="text" name="name" required placeholder="Jan Kowalski">
@@ -328,6 +332,7 @@
 
     <footer>
         <p>&copy; 2026 avatarybiznesowe.pl | Powered by Advanced AI Technology</p>
+        <p>To zrobiła sztuczna inteligencja :)</p>
     </footer>
 
     <script>
