@@ -41,7 +41,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(255, 68, 0, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 68, 0, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
@@ -179,7 +179,7 @@
         .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
         .avatars-section { padding: 8rem 0; position: relative; z-index: 2; }
         .section-title { font-family: 'Orbitron', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 3rem; color: var(--accent-primary); }
-        
+
         .avatars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -203,6 +203,66 @@
         .avatar-video { width: 100%; aspect-ratio: 9/16; }
         .avatar-video iframe { width: 100%; height: 100%; border: none; }
         .avatar-info { padding: 1.5rem; }
+
+        /* Jak to działa? */
+        .how-it-works-section { padding: 5rem 0; position: relative; z-index: 2; }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .step-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px var(--accent-glow);
+        }
+        .step-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(255, 68, 0, 0.1);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+            transition: 0.4s;
+        }
+        .step-card:hover .step-number {
+            color: rgba(255, 68, 0, 0.3);
+            transform: scale(1.1);
+        }
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1rem;
+        }
+        .step-desc {
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+        .step-icon {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
 
         /* Formularz */
         .contact-section { padding: 5rem 0; z-index: 2; position: relative; }
@@ -247,6 +307,64 @@
         .status-error { color: #f44336; }
 
         footer { text-align: center; padding: 3rem; border-top: 1px solid var(--border-color); }
+        .faq-section {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .faq-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .faq-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px rgba(255, 87, 34, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .faq-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .faq-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tech-section {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tech-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tech-logo:hover {
+            color: var(--accent-primary);
+            text-shadow: 0 0 15px rgba(255, 87, 34, 0.6);
+        }
     </style>
 </head>
 <body>
@@ -266,7 +384,7 @@
             <p>Rewolucyjne avatary AI dla nowoczesnego biznesu.<br>Twórz, personalizuj i komunikuj się w zupełnie nowy sposób.</p><br>
             <a href="#avatary" class="cta-button">Zobacz Avatary</a>
         </div>
-        
+
         <div class="video-controls">
             <button class="video-control-btn" id="muteBtn" title="Dźwięk">🔇</button>
             <button class="video-control-btn" id="playBtn" title="Pauza/Start">⏸️</button>
@@ -304,6 +422,78 @@
             </div>
         </section>
 
+        <section id="faq" class="faq-section" style="padding: 4rem 2rem; background: var(--bg-primary); max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title" style="font-family: 'Montserrat', sans-serif;">Często zadawane pytania (FAQ)</h2>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <h3>Czy avatary mogą mówić moim głosem?</h3>
+                    <p>Tak. Możemy sklonować Twój głos, aby avatar brzmiał identycznie jak Ty, zachowując Twoją intonację.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>W jakiej rozdzielczości są filmy?</h3>
+                    <p>Standardowo generujemy wideo w jakości Full HD (1080p), co idealnie sprawdza się na YouTube, LinkedIn i stronach WWW.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Czy avatary gestykulują naturalnie?</h3>
+                    <p>Tak, nasze zaawansowane modele AI automatycznie dopasowują ruchy rąk i mowę ciała do wypowiadanych słów.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Czy mogę zmienić tło w filmie?</h3>
+                    <p>Oczywiście. Możemy wstawić Twoje biuro, grafikę firmową lub profesjonalne tło studyjne.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Dla kogo są avatary biznesowe?</h3>
+                    <p>Dla działów HR (szkolenia), marketingu (reklamy), sprzedaży (personalizowane oferty) oraz twórców kursów online.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Czy filmy mają napisy?</h3>
+                    <p>Tak, możemy automatycznie wygenerować i nałożyć napisy w dowolnym języku, co zwiększa zasięgi w social mediach.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Jakie są wymagania techniczne?</h3>
+                    <p>Żadne. Wszystko dzieje się w chmurze – Ty przesyłasz nam tylko tekst, a my zajmujemy się resztą.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Czy mogę zamówić avatara 3D?</h3>
+                    <p>Specjalizujemy się w fotorealistycznych avatarach 2D, które budują większe zaufanie w komunikacji biznesowej.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="technologie" class="tech-section" style="padding: 3rem 2rem; background: var(--bg-secondary); border-top: 1px solid rgba(255, 87, 34, 0.1); border-bottom: 1px solid rgba(255, 87, 34, 0.1); text-align: center;">
+            <h2 class="section-title" style="margin-bottom: 2rem; font-size: 1.5rem; font-family: 'Montserrat', sans-serif;">Technologie, z których korzystamy</h2>
+            <div class="tech-container" style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3rem; max-width: 1000px; margin: 0 auto;">
+                <div class="tech-logo">HeyGen</div>
+                <div class="tech-logo">ElevenLabs</div>
+                <div class="tech-logo">OpenAI</div>
+                <div class="tech-logo">n8n</div>
+            </div>
+        </section>
+
+        <section id="jak-to-dziala" class="how-it-works-section">
+            <h2 class="section-title">Jak to działa?</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👤</div>
+                    <h3 class="step-title">Wybierz postać</h3>
+                    <p class="step-desc">Zdecyduj, który z naszych profesjonalnych avatarów najlepiej pasuje do Twojej marki i przekazu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">📝</div>
+                    <h3 class="step-title">Wpisz tekst</h3>
+                    <p class="step-desc">Wprowadź skrypt, który ma zostać wypowiedziany przez avatara, lub poproś AI o pomoc w jego napisaniu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">✨</div>
+                    <h3 class="step-title">Generuj wideo</h3>
+                    <p class="step-desc">Nasz zaawansowany system wygeneruje dla Ciebie gotowe wideo wysokiej jakości w mgnieniu oka.</p>
+                </div>
+            </div>
+        </section>
+
         <section id="kontakt" class="contact-section">
             <!-- Pamiętaj, aby podmienić URL w action na swój własny endpoint z Formspree -->
             <form class="contact-form" id="contactForm" action="https://formspree.io/f/mlgwlorn" method="POST">
@@ -317,8 +507,9 @@
                     <input type="email" name="email" required placeholder="kontakt@twojafirma.pl">
                 </div>
                 <div class="form-group">
-                    <label>Wiadomość</label>
-                    <textarea name="message" required rows="4" placeholder="Jak możemy Ci pomóc?"></textarea>
+                    <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #aaa;">Wpisz tekst, a my przygotujemy dla Ciebie bezpłatną próbkę wideo</p>
+                    <label>Tekst dla Twojego Avatara (max 200 znaków)</label>
+                    <textarea name="message" required maxlength="200" rows="4" placeholder="Wpisz tekst tutaj..."></textarea>
                 </div>
                 <button type="submit" class="submit-btn">WYŚLIJ WIADOMOŚĆ</button>
                 <div id="form-status"></div>
@@ -398,4 +589,3 @@
 </body>
 
 </html>
-
